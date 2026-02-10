@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+    <h1>อัปโหลดไฟล์ผลงาน</h1>
+    
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <p style="color: green;">{{ messages[0] }}</p>
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="file">
+        <button type="submit">อัปโหลด</button>
+    </form>
+{% endblock %}
